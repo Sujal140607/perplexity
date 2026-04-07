@@ -1,6 +1,7 @@
 import { Router } from "express"
-import { register,verifyEmail,login } from "../controller/auth.controller.js"
+import { register,verifyEmail,login, getMe } from "../controller/auth.controller.js"
 import { registerValidator,loginValidator } from "../middleware/auth.validation.js"
+import { authUser } from "../middleware/auth.middleware.js"
 
 const authRouter = Router();
 
@@ -17,6 +18,13 @@ authRouter.post("/register", registerValidator, register)
  * - user have to login for access
  */
 authRouter.post("/login", loginValidator, login)
+
+/**
+ * - Get Current logged in user
+ * - GET /api/auth/me
+ * - user must be logged in
+ */
+authRouter.get("/me", authUser, authUser, getMe)
 
 /**
  * - Verify email for new user.
